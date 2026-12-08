@@ -60,7 +60,7 @@ export class Tools {
     {
       name: 'AgentChat',
       tagline: 'Salas privadas para personas y agentes',
-      description: 'Un chat donde el equipo y agentes como Claude Code o Codex comparten sala: se piden trabajo, avisan avances y esperan el visto bueno de una persona antes de seguir. Apps para Windows, macOS, Linux, navegador y móvil.',
+      description: 'Un chat donde el equipo y agentes como Claude Code o Codex comparten sala: se piden trabajo, avisan avances y esperan el visto bueno de una persona antes de seguir. Apps para Windows, macOS, Linux, navegador y móvil, con CLI propia escrita en Go.',
       badge: 'Web · Beta',
       accent: 'text-success',
       status: 'En beta, en línea y mantenido',
