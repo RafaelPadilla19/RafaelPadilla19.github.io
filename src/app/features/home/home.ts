@@ -16,7 +16,7 @@ export default class Home {
   constructor() {
     inject(SeoService).update({
       title: 'Senior Software Engineer',
-      description: 'Senior Software Engineer con +5 años en backend y full stack: core bancario, motores de decisión crediticia, ERP multipaís y facturación electrónica. .NET, Node, Angular y Azure.',
+      description: 'Senior Software Engineer con +5 años en backend y full stack: core bancario, motores de decisión crediticia, ERP multipaís y facturación electrónica. .NET, Python, Node, Angular y Azure.',
       path: ''
     });
   }
