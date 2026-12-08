@@ -4,17 +4,23 @@ import { RouterLink } from '@angular/router';
 
 export interface DevTool {
   name: string;
-  projectId: number;
   tagline: string;
   description: string;
-  registry: 'npm' | 'NuGet';
-  version: string;
-  /** Descargas reportadas por el registro; ver `downloadsLabel` para el periodo. */
-  downloads: number;
-  downloadsLabel: string;
-  install: string;
-  registryUrl: string;
+  /** Etiqueta corta de la esquina: registro y version, o la plataforma. */
+  badge: string;
   accent: string;
+  /** Proyecto del portafolio, si tiene ficha propia. */
+  projectId?: number;
+  /** Descargas reportadas por el registro; ver `downloadsLabel` para el periodo. */
+  downloads?: number;
+  downloadsLabel?: string;
+  /** Estado, para lo que no se mide en descargas. */
+  status?: string;
+  /** Comando de instalacion, para los paquetes. */
+  install?: string;
+  /** Enlace externo: el registro o el sitio del producto. */
+  externalUrl: string;
+  externalLabel: string;
 }
 
 @Component({
@@ -27,29 +33,39 @@ export class Tools {
   public readonly tools: DevTool[] = [
     {
       name: 'Prix-R9',
-      projectId: 13,
       tagline: 'CLI de pruebas de carga HTTP/REST',
       description: 'Define un escenario de carga en JSON, encadena requests extrayendo valores de cada response y mide latencia con ramp-up configurable. Sin escribir scripts.',
-      registry: 'npm',
-      version: '2.0.4',
+      badge: 'npm v2.0.4',
+      accent: 'text-error',
+      projectId: 13,
       downloads: 1476,
       downloadsLabel: 'descargas en el último año',
       install: 'npm install -g prix-r9',
-      registryUrl: 'https://www.npmjs.com/package/prix-r9',
-      accent: 'text-error'
+      externalUrl: 'https://www.npmjs.com/package/prix-r9',
+      externalLabel: 'npm'
     },
     {
       name: 'RMapper',
-      projectId: 12,
       tagline: 'Micro mapeador de objetos para .NET',
       description: 'Mapea DTOs y entidades por nombre y tipo usando Reflection, con exclusión por atributo [IgnoreMap]. API mínima, sin configuración ni perfiles.',
-      registry: 'NuGet',
-      version: '2.1.0',
+      badge: 'NuGet v2.1.0',
+      accent: 'text-info',
+      projectId: 12,
       downloads: 1828,
       downloadsLabel: 'descargas totales',
       install: 'dotnet add package RMapper',
-      registryUrl: 'https://www.nuget.org/packages/RMapper',
-      accent: 'text-info'
+      externalUrl: 'https://www.nuget.org/packages/RMapper',
+      externalLabel: 'NuGet'
+    },
+    {
+      name: 'AgentChat',
+      tagline: 'Salas privadas para personas y agentes',
+      description: 'Un chat donde el equipo y agentes como Claude Code o Codex comparten sala: se piden trabajo, avisan avances y esperan el visto bueno de una persona antes de seguir. Apps para Windows, macOS, Linux, navegador y móvil.',
+      badge: 'Web · Beta',
+      accent: 'text-success',
+      status: 'En beta, en línea y mantenido',
+      externalUrl: 'https://agentchat.innovacors.com/',
+      externalLabel: 'agentchat.innovacors.com'
     }
   ];
 }
