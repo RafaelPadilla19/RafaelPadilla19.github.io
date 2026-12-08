@@ -39,6 +39,8 @@ export interface Project {
   npmUrl?: string;
   playStoreUrl?: string;
   category: 'profesional' | 'universitario';
+  /** Articulo del blog que documenta este proyecto, si existe. */
+  relatedPost?: { id: number; title: string };
   type: ProjectType;
 }
 
@@ -46,7 +48,7 @@ const MOCK_PROJECTS: Project[] = [
   {
     id: 11,
     title: 'Sistema ERP & POS Multi-Tenant con Facturación Electrónica (MH)',
-    description: 'Sistema empresarial SaaS (Multi-Tenant) con POS, compras, inventario y facturación electrónica nativa conectada al MH.',
+    description: 'ERP y punto de venta SaaS con firmador de DTE propio dentro del backend .NET: firma y transmite documentos al Ministerio de Hacienda sin depender de servicios de terceros.',
     details: `Un robusto sistema de Planificación de Recursos Empresariales (ERP) y Punto de Venta (POS) diseñado bajo una arquitectura Multi-Tenant, construido con tecnologías de vanguardia. El sistema gestiona todo el ciclo comercial de una empresa: desde compras, inventario y almacenes, hasta facturación electrónica conectada directamente con el Ministerio de Hacienda (MH), envío automatizado de correos y generación de representaciones gráficas (Tickets/PDF).
 
 Destaca por contar con su propio firmador electrónico integrado nativamente en el núcleo del Backend .NET (Firmador Multi-Tenant), asegurando inmediatez, bajo consumo de recursos y la correcta transmisión y avalamiento criptográfico de los Documentos Tributarios Electrónicos (DTE) sin depender de servicios de terceros.
@@ -71,12 +73,13 @@ Destaca por contar con su propio firmador electrónico integrado nativamente en 
     videoUrl: 'https://www.youtube.com/embed/HyVkwORFh1k?si=uWccBOJ2dCaYLNEv',
     technologies: ['Angular 21', 'Signals', 'PrimeNG', 'Tailwind CSS v4', '.NET 9', 'C#', 'PostgreSQL', 'Entity Framework Core'],
     category: 'profesional',
+    relatedPost: { id: 2, title: 'Arquitectura Multi-Tenant en .NET 9: lecciones de mi sistema ERP/POS' },
     type: 'web-app'
   },
   {
     id: 10,
     title: 'VoxU — Red Social Universitaria',
-    description: 'App móvil anónima para estudiantes universitarios de El Salvador.',
+    description: 'App móvil anónima para universitarios de El Salvador, con verificación por correo institucional y catálogo de más de 50 universidades y carreras del país.',
     details: 'VoxU es una aplicación móvil multiplataforma diseñada para conectar a estudiantes universitarios de El Salvador de forma segura y anónima. Permite compartir experiencias, evaluar profesores y acceder a recursos académicos, todo dentro de una comunidad verificada por correo institucional (.edu.sv).\n\nCaracterísticas principales:\n• Auth segura con verificación OTP por correo institucional\n• Feed anónimo con sistema de alertas tipo "Semáforo" (Alta/Media/Baja)\n• Radar de Profesores con calificaciones 1-5 estrellas\n• Bóveda de Recursos para compartir documentos académicos\n• Perfil anónimo con avatar aleatorio vía DiceBear API\n• Catálogo de 50+ universidades y 50+ carreras de El Salvador',
     imageUrl: 'img/portfolio/voxu/voxu-header.webp',
     screenshots: [
@@ -149,7 +152,7 @@ Destaca por contar con su propio firmador electrónico integrado nativamente en 
   {
     id: 12,
     title: 'RMapper - Micro mapeador de objetos para .NET',
-    description: 'Librería NuGet ligera para mapear DTOs y entidades por nombre/tipo, con soporte de exclusión mediante [IgnoreMap].',
+    description: 'Micro mapeador de objetos para .NET publicado en NuGet, con más de 1,800 descargas. Mapea DTOs y entidades por nombre y tipo, sin configuración ni perfiles.',
     details: `Micro mapeador de objetos para .NET enfocado en simplicidad y bajo peso. Permite mapear DTOs a entidades por nombre y tipo, y excluye propiedades con [IgnoreMap]. Ideal para capas de aplicación donde quieres evitar código repetitivo de transformación.`,
     codeSample: `using RMapper.Core.Attributes;
 using RMapper.Core.Interfaces;
@@ -227,7 +230,7 @@ dotnet run`,
   {
     id: 13,
     title: 'Prix-R9 — CLI de Pruebas de Carga HTTP/REST',
-    description: 'Herramienta CLI para pruebas de carga con ramp-up, multipart, escenarios encadenados por steps y extracción de valores entre requests.',
+    description: 'CLI de pruebas de carga publicada en npm, con cerca de 1,500 descargas en el último año. Escenarios encadenados en JSON, ramp-up y extracción de valores entre requests.',
     details: `Prix-R9 es una herramienta de línea de comandos diseñada para ejecutar pruebas de carga y estrés sobre APIs HTTP/REST. Permite definir escenarios simples de un solo endpoint o escenarios complejos encadenados mediante steps, donde cada paso puede extraer valores del response JSON y reutilizarlos en los siguientes pasos.
 
 Incluye un importador de cURL (prix-r9-curl) que convierte requests exportados desde el navegador, Postman o Swagger a configuraciones JSON listas para usar como bloques base de escenarios multi-step.
@@ -311,6 +314,7 @@ prix-r9-curl -i mi-curl.txt -o endpoint.json`,
     technologies: ['Node.js', 'JavaScript', 'CLI', 'Axios', 'Commander.js'],
     npmUrl: 'https://www.npmjs.com/package/prix-r9',
     category: 'profesional',
+    relatedPost: { id: 3, title: 'Prix-R9: cómo diseñé mi CLI de pruebas de carga y lo publiqué en NPM' },
     type: 'web-app'
   },
 

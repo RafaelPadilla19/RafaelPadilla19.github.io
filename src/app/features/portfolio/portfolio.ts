@@ -1,11 +1,12 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { PortfolioService } from '../../core/services/portfolio.service';
+import { RouterLink } from '@angular/router';
 import { ProjectCard } from '../../shared/components/project-card/project-card';
 import { SeoService } from '../../core/services/seo.service';
 
 @Component({
   selector: 'app-portfolio',
-  imports: [ProjectCard],
+  imports: [ProjectCard, RouterLink],
   templateUrl: './portfolio.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })

@@ -1,0 +1,56 @@
+<section class="py-16 bg-base-200/40 border-y border-base-content/5" id="herramientas">
+  <div class="container mx-auto px-6 max-w-5xl">
+
+    <div class="mb-12 max-w-2xl">
+      <h2 class="eyebrow text-base-content/40 mb-2">Herramientas</h2>
+      <h3 class="display text-4xl text-base-content mb-4">Paquetes que mantengo</h3>
+      <p class="text-base-content/60 leading-relaxed">
+        Dos herramientas que escribí para resolver problemas que tenía y que publiqué para quien tenga el mismo.
+        Gratuitas, de uso libre y mantenidas por mí.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      @for (tool of tools; track tool.name) {
+        <article class="tech-card p-6 flex flex-col">
+
+          <div class="flex items-start justify-between gap-4 mb-1">
+            <h4 class="text-xl font-bold text-base-content">{{ tool.name }}</h4>
+            <span class="text-[11px] font-mono uppercase tracking-wider px-2 py-1 rounded-full bg-base-200 text-base-content/60 border border-base-content/10 shrink-0">
+              {{ tool.registry }} v{{ tool.version }}
+            </span>
+          </div>
+
+          <p class="text-sm font-medium mb-4" [class]="tool.accent">{{ tool.tagline }}</p>
+
+          <p class="text-sm text-base-content/65 leading-relaxed mb-6">{{ tool.description }}</p>
+
+          <div class="flex items-baseline gap-2 mb-5">
+            <span class="text-3xl font-extrabold text-base-content tabular-nums">{{ tool.downloads | number }}</span>
+            <span class="text-xs text-base-content/50">{{ tool.downloadsLabel }}</span>
+          </div>
+
+          <div class="rounded-xl bg-base-300/40 border border-base-content/10 px-4 py-3 mb-5 overflow-x-auto">
+            <code class="text-[13px] font-mono text-base-content/80 whitespace-nowrap">{{ tool.install }}</code>
+          </div>
+
+          <div class="flex items-center gap-4 mt-auto pt-1">
+            <a [routerLink]="['/portfolio', tool.projectId]"
+               class="text-sm font-semibold text-primary hover:underline underline-offset-4">
+              Ver detalle
+            </a>
+            <a [href]="tool.registryUrl" target="_blank" rel="noopener"
+               class="text-sm font-medium text-base-content/50 hover:text-base-content transition-colors inline-flex items-center gap-1.5">
+              {{ tool.registry }}
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+            </a>
+          </div>
+
+        </article>
+      }
+    </div>
+
+  </div>
+</section>

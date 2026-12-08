@@ -1,0 +1,28 @@
+@if (projects().length > 0) {
+  <section class="py-16 bg-base-100" id="proyectos">
+    <div class="container mx-auto px-6 max-w-5xl">
+
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+        <div class="max-w-2xl">
+          <h2 class="eyebrow text-base-content/40 mb-2">Trabajo seleccionado</h2>
+          <h3 class="display text-4xl text-base-content mb-4">Sistemas en producción</h3>
+          <p class="text-base-content/60 leading-relaxed">
+            Dos de los proyectos que mejor resumen cómo trabajo: arquitectura pensada para crecer,
+            integraciones con sistemas que no controlo y detalles fiscales que tienen que cuadrar.
+          </p>
+        </div>
+        <a routerLink="/portfolio"
+           class="text-sm font-semibold text-primary hover:underline underline-offset-4 shrink-0 whitespace-nowrap">
+          Ver todo el portafolio →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        @for (project of projects(); track project.id) {
+          <app-project-card [project]="project" />
+        }
+      </div>
+
+    </div>
+  </section>
+}

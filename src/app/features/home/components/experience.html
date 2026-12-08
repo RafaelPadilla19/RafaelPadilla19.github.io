@@ -2,14 +2,33 @@
   <div class="container mx-auto px-6 max-w-3xl">
     
     <div class="mb-12">
-      <h2 class="text-xs font-semibold tracking-widest text-base-content/40 uppercase mb-2">Trayectoria</h2>
-      <h3 class="text-3xl font-bold text-base-content tracking-tight">Experiencia Profesional</h3>
+      <h2 class="eyebrow text-base-content/40 mb-2">Trayectoria</h2>
+      <h3 class="display text-4xl text-base-content">Experiencia Profesional</h3>
     </div>
 
     <!-- Clean Vertical Timeline -->
     <div class="relative">
       <!-- Vertical line -->
       <div class="absolute left-[11px] top-2 bottom-2 w-px bg-base-content/10"></div>
+
+      <!-- Industrias Mercar -->
+      <div class="relative flex gap-6 pb-10">
+        <div class="flex flex-col items-center shrink-0">
+          <div class="w-6 h-6 rounded-full bg-primary border-4 border-base-100 z-10 ring-4 ring-primary/15"></div>
+        </div>
+        <div class="tech-card p-6 flex-1 -mt-1">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
+            <h4 class="text-lg font-bold text-base-content">Senior Software Engineer</h4>
+            <span class="text-xs font-mono text-base-content/40 tracking-wider uppercase shrink-0">2026 – Presente</span>
+          </div>
+          <p class="text-sm font-medium text-base-content/50 mb-3">Industrias Mercar · El Salvador</p>
+          <ul class="text-[13px] text-base-content/60 leading-relaxed space-y-2 pl-4 list-disc marker:text-primary/40">
+            <li>Plataforma empresarial en .NET 10 y Blazor Server: siete módulos sobre el ERP Brilo, operando en El Salvador y Costa Rica.</li>
+            <li>Lógica fiscal y contable multipaís donde los montos tienen que cuadrar al centavo entre sistemas.</li>
+            <li>Integraciones entre el ERP y los sistemas satélite del negocio.</li>
+          </ul>
+        </div>
+      </div>
 
       <!-- Hypernova Labs -->
       <div class="relative flex gap-6 pb-10">
@@ -18,14 +37,17 @@
         </div>
         <div class="tech-card p-6 flex-1 -mt-1">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
-            <h4 class="text-lg font-bold text-base-content">Desarrollador Backend</h4>
+            <h4 class="text-lg font-bold text-base-content">Software Engineer</h4>
             <span class="text-xs font-mono text-base-content/40 tracking-wider uppercase shrink-0">2024 – 2026</span>
           </div>
           <p class="text-sm font-medium text-base-content/50 mb-3">Hypernova Labs · Panamá</p>
           <ul class="text-[13px] text-base-content/60 leading-relaxed space-y-2 pl-4 list-disc marker:text-primary/40">
-            <li>Core bancario: funcionalidades para tarjetas de crédito y prepago con .NET y SQL Server.</li>
+            <li>Core bancario de una financiera líder en Panamá: tarjetas de crédito y prepago sobre .NET y SQL Server.</li>
+            <li>Motor de decisión crediticia con un modelo de regresión logística, para evaluar solicitudes de forma automática.</li>
+            <li>Agentes de IA con MCP y BigQuery que diagnostican tickets de producción contra los logs reales, con runbooks escritos para que los siga el agente.</li>
             <li>Integración Mastercard y programa de lealtad mediante APIs y microservicios.</li>
-            <li>Microservicio en Go + IA para onboarding empresarial y tarjetas Business.</li>
+            <li>Microservicio en Go para el onboarding empresarial y las tarjetas Business.</li>
+            <li>Mentoría a desarrolladores del equipo y revisión de código.</li>
             <li>Azure Functions (Python) para cargas masivas de datos.</li>
             <li>Microservicios .NET con Docker, desplegados en AKS con pipelines CI/CD.</li>
             <li>Redis Cache, Application Insights y stack ELK para monitoreo.</li>

@@ -19,7 +19,7 @@
           <span class="text-xs text-base-content/50">{{ p.readTime }} min lectura</span>
         </div>
 
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-base-content tracking-tight mb-5 leading-tight">{{ p.title }}</h1>
+        <h1 class="display text-[2.1rem] sm:text-5xl text-base-content mb-5">{{ p.title }}</h1>
 
         <p class="text-base-content/60 text-lg leading-relaxed">{{ p.excerpt }}</p>
 
@@ -126,6 +126,14 @@
           }
         }
       </article>
+
+      @if (p.relatedProject; as rel) {
+        <aside class="rounded-2xl border border-base-content/15 bg-base-200/40 p-6 mt-12">
+          <p class="eyebrow text-base-content/40 mb-2">El proyecto detrás del artículo</p>
+          <a [routerLink]="['/portfolio', rel.id]" class="display text-xl text-base-content hover:text-primary transition-colors no-underline block mb-3">{{ rel.title }}</a>
+          <a [routerLink]="['/portfolio', rel.id]" class="text-sm font-semibold text-primary hover:underline underline-offset-4">Ver el proyecto →</a>
+        </aside>
+      }
 
       <div class="divider"></div>
 

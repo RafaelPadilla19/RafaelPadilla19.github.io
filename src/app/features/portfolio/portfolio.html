@@ -1,11 +1,13 @@
 <section class="min-h-screen pt-6 pb-20 bg-base-100">
   <div class="container mx-auto px-4 max-w-6xl">
-    
-    <div class="text-center mb-12">
-      <h2 class="text-xs font-bold tracking-widest text-primary uppercase mb-2">Mis Trabajos</h2>
-      <h3 class="text-3xl lg:text-4xl font-extrabold mb-4">Portafolio de Proyectos</h3>
-      <p class="text-base-content/70 max-w-2xl mx-auto text-sm">
-        Selección de proyectos profesionales y universitarios donde aplico diferentes tecnologías para resolver problemas reales.
+
+    <div class="max-w-2xl mb-14">
+      <h2 class="eyebrow text-primary mb-2">Portafolio</h2>
+      <h3 class="display text-4xl lg:text-5xl mb-4">Lo que he construido</h3>
+      <p class="text-base-content/60 leading-relaxed">
+        Sistemas en producción, herramientas propias publicadas en npm y NuGet, y los proyectos académicos
+        con los que empecé. Cada uno tiene su detalle, su stack y, cuando existe, el artículo donde explico
+        cómo está hecho por dentro.
       </p>
     </div>
 
@@ -30,15 +32,15 @@
     }
 
     @if (portfolioService.projectsResource.value()) {
-      <!-- Proyectos Profesionales -->
+      <!-- Trabajo profesional: tarjetas grandes, es lo que importa primero. -->
       @if (portfolioService.professionalProjects().length > 0) {
-        <div class="mb-16">
-          <div class="flex items-center gap-3 mb-8">
-            <span class="text-xl">🏢</span>
-            <h4 class="text-xl font-bold text-base-content">Proyectos Profesionales</h4>
+        <div class="mb-20">
+          <div class="flex items-baseline gap-4 mb-8">
+            <h4 class="display text-2xl text-base-content shrink-0">Trabajo profesional</h4>
             <div class="h-px flex-1 bg-base-content/10"></div>
+            <span class="text-xs font-mono text-base-content/40 shrink-0">{{ portfolioService.professionalProjects().length }}</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
             @for (project of portfolioService.professionalProjects(); track project.id) {
               <app-project-card [project]="project" />
             }
@@ -46,19 +48,38 @@
         </div>
       }
 
-      <!-- Proyectos Universitarios -->
+      <!-- Proyectos academicos: presentes, pero sin competir con lo anterior. -->
       @if (portfolioService.universityProjects().length > 0) {
         <div>
-          <div class="flex items-center gap-3 mb-8">
-            <span class="text-xl">🎓</span>
-            <h4 class="text-xl font-bold text-base-content">Proyectos Universitarios</h4>
+          <div class="flex items-baseline gap-4 mb-3">
+            <h4 class="display text-2xl text-base-content shrink-0">Proyectos académicos</h4>
             <div class="h-px flex-1 bg-base-content/10"></div>
+            <span class="text-xs font-mono text-base-content/40 shrink-0">{{ portfolioService.universityProjects().length }}</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <p class="text-sm text-base-content/50 mb-8 max-w-2xl">
+            Trabajos de carrera, de cuando estaba aprendiendo. Los dejo porque muestran de dónde vengo.
+          </p>
+
+          <ul class="divide-y divide-base-content/10 border-y border-base-content/10">
             @for (project of portfolioService.universityProjects(); track project.id) {
-              <app-project-card [project]="project" />
+              <li>
+                <a [routerLink]="['/portfolio', project.id]"
+                   class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-5 no-underline group">
+                  <span class="text-base font-semibold text-base-content group-hover:text-primary transition-colors sm:w-2/5 shrink-0">
+                    {{ project.title }}
+                  </span>
+                  <span class="text-sm text-base-content/50 leading-relaxed flex-1 line-clamp-2">
+                    {{ project.description }}
+                  </span>
+                  <span class="flex flex-wrap gap-1.5 sm:justify-end sm:w-40 shrink-0">
+                    @for (tech of project.technologies.slice(0, 2); track tech) {
+                      <span class="text-[11px] px-2 py-0.5 rounded-full bg-base-200 text-base-content/55 border border-base-content/10">{{ tech }}</span>
+                    }
+                  </span>
+                </a>
+              </li>
             }
-          </div>
+          </ul>
         </div>
       }
     }

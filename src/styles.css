@@ -5,16 +5,33 @@
 
 @theme {
   --font-sans: "Inter", sans-serif;
-  --font-display: "Inter", sans-serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
 }
 
 @custom-variant dark (&:is(.dark *));
 
 /* Typography */
-h1, h2, h3, h4, h5, h6, .font-display {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-sans);
   letter-spacing: -0.025em;
   font-weight: 700;
+}
+
+/* Titulares de seccion: serif editorial, el mismo lenguaje de las portadas del blog. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+}
+
+/* Etiqueta en versalitas que antecede a cada titular. */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
 body {

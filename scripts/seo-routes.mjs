@@ -46,7 +46,7 @@ const routes = [
   {
     path: '',
     title: 'Rafael Padilla | Senior Software Engineer',
-    description: 'Software Engineer con +5 años construyendo sistemas backend escalables, APIs y microservicios para productos fintech y empresariales.',
+    description: 'Senior Software Engineer con +5 años en backend y full stack: core bancario, motores de decisión crediticia, ERP multipaís y facturación electrónica. .NET, Node, Angular y Azure.',
   },
   {
     path: 'portfolio',

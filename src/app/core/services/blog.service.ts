@@ -23,6 +23,8 @@ export interface BlogPost {
   tags: string[];
   readTime: number;
   imageUrl?: string;
+  /** Proyecto del portafolio que documenta este articulo, si existe. */
+  relatedProject?: { id: number; title: string };
 }
 
 const MOCK_POSTS: BlogPost[] = [
@@ -166,6 +168,7 @@ const MOCK_POSTS: BlogPost[] = [
     tags: ['.NET 9', 'Multi-Tenant', 'ERP', 'Clean Architecture', 'PostgreSQL'],
     readTime: 8,
     imageUrl: 'img/blog/multi-tenant-cover.svg?v=2',
+    relatedProject: { id: 11, title: 'Sistema ERP & POS Multi-Tenant con Facturación Electrónica (MH)' },
     content: [
       { type: 'text', content: 'Construir un sistema ERP/POS Multi-Tenant no es solo "agregar un TenantId a las tablas". Es diseñar desde cero para que múltiples negocios coexistan de forma segura, eficiente y escalable en una misma infraestructura. Estas son las lecciones que aprendí construyendo el mío con .NET 9 y PostgreSQL.' },
 
@@ -241,6 +244,7 @@ const MOCK_POSTS: BlogPost[] = [
     tags: ['Node.js', 'NPM', 'CLI', 'Pruebas de carga', 'DevTools'],
     readTime: 6,
     imageUrl: 'img/blog/prix-r9-npm-cover.svg?v=2',
+    relatedProject: { id: 13, title: 'Prix-R9 — CLI de Pruebas de Carga HTTP/REST' },
     content: [
       { type: 'text', content: 'Todo empezó con una frustración: necesitaba probar la carga de un endpoint que requería dos requests encadenados (subir archivo → ejecutar proceso) y ninguna herramienta existente lo hacía simple. JMeter es poderoso pero pesado, k6 requiere escribir scripts en JavaScript, y ab/wrk solo soportan requests simples. Así nació Prix-R9.' },
       { type: 'text', content: 'Antes de Prix-R9 ya había publicado RMapper, un micro mapeador para .NET en NuGet, así que no era mi primer paquete ni mi primera vez distribuyendo una herramienta propia. Lo nuevo aquí era el ecosistema: NPM, un binario de línea de comandos y usuarios que lo instalan sin leer una línea de mi código.' },
